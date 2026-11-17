@@ -35,6 +35,8 @@
         android:textColor="#ffffff"
         android:backgroundTint="#30363d"
         android:layout_marginBottom="24dp"
+        android:inputType="textPassword"
+        android:importantForAutofill="no"
         android:singleLine="true" />
 
     <TextView

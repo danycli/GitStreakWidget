@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -61,10 +62,10 @@ fun MainApp() {
     val sharedPreferences = PreferencesHelper.getEncryptedSharedPreferences(context)
     
     var savedUsername by remember { 
-        mutableStateOf(sharedPreferences.getString("github_username", "") ?: "") 
+        mutableStateOf(sharedPreferences.getString(KEY_USERNAME, "") ?: "") 
     }
     var savedToken by remember {
-        mutableStateOf(sharedPreferences.getString("github_pat", "") ?: "")
+        mutableStateOf(sharedPreferences.getString(KEY_TOKEN, "") ?: "")
     }
     
     var showLogin by remember { mutableStateOf(savedUsername.isEmpty()) }
@@ -95,8 +96,8 @@ fun MainApp() {
                     currentToken = savedToken,
                     onSave = { newUsername, newToken ->
                         sharedPreferences.edit()
-                            .putString("github_username", newUsername)
-                            .putString("github_pat", newToken)
+                            .putString(KEY_USERNAME, newUsername)
+                            .putString(KEY_TOKEN, newToken)
                             .remove(KEY_COUNTED_DATE)
                             .apply()
                         savedUsername = newUsername
@@ -200,6 +201,7 @@ fun LoginScreen(currentUsername: String, currentToken: String, onSave: (String, 
             },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = Color(0xFF161b22),
                 unfocusedContainerColor = Color(0xFF161b22),
@@ -311,7 +313,7 @@ fun GuideScreen(username: String, token: String) {
     var streakCount by remember {
         mutableStateOf<Int?>(
             try {
-                sharedPrefs.getString("cached_streak_data", null)?.let {
+                sharedPrefs.getString(KEY_CACHED_DATA, null)?.let {
                     JSONObject(it).getInt("streakCount")
                 }
             } catch (e: Exception) {
@@ -331,7 +333,17 @@ fun GuideScreen(username: String, token: String) {
             when (result) {
                 is FetchResult.Success -> {
                     streakCount = result.data.streakCount
-                    sharedPrefs.edit().putString("cached_streak_data", result.data.toJson()).apply()
+                    // Keep the background checks in sync with what is on screen: a counted
+                    // streak stops the remaining checks for today, and the widget is redrawn
+                    // right away instead of waiting for the next scheduled slot.
+                    sharedPrefs.edit()
+                        .putString(KEY_CACHED_DATA, result.data.toJson())
+                        .putString(
+                            KEY_COUNTED_DATE,
+                            if (result.data.committedToday) LocalDate.now().toString() else null
+                        )
+                        .apply()
+                    updateWidget(context)
                     errorMessage = null
                 }
                 is FetchResult.Error -> {

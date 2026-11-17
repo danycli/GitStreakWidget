@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.GitStreakWidget" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- The app UI is permanently dark (Compose + widget layouts), so the window theme must be
+         dark too; a light parent flashed a white window and styled the system bars for a light app. -->
+    <style name="Theme.GitStreakWidget" parent="android:Theme.Material.NoActionBar" />
 
     <style name="Theme.GitStreakWidget.AppWidgetContainerParent" parent="@android:style/Theme.DeviceDefault">
         <!-- Radius of the outer bound of widgets to make the rounded corners -->

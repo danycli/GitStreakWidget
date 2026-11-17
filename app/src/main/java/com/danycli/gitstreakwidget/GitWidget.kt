@@ -67,8 +67,7 @@ internal fun updateAppWidget(
 ) {
     val views = RemoteViews(context.packageName, R.layout.git_widget)
     val sharedPreferences = PreferencesHelper.getEncryptedSharedPreferences(context)
-    val username = sharedPreferences.getString("github_username", "") ?: ""
-    val token = sharedPreferences.getString("github_pat", "") ?: ""
+    val username = sharedPreferences.getString(KEY_USERNAME, "") ?: ""
 
     // Always set click intent to open configuration
     val intent = Intent(context, WidgetConfigActivity::class.java).apply {
@@ -120,14 +119,13 @@ internal fun updateAppWidget(
 
         val localZone = ZoneId.systemDefault()
         val today = LocalDate.now(localZone)
-        for (i in 0 until 6) {
-            val date = today.minusDays(i.toLong())
+        recentDays(today).forEachIndexed { i, date ->
             updateDayView(views, i, date, streakData.history[date] ?: false)
         }
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 
-    val cachedJson = sharedPreferences.getString("cached_streak_data", null)
+    val cachedJson = sharedPreferences.getString(KEY_CACHED_DATA, null)
     if (cachedJson != null) {
         StreakData.fromJson(cachedJson)?.let {
             renderData(it, isOffline = false)
@@ -143,6 +141,15 @@ internal fun updateAppWidget(
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 }
+
+/**
+ * Dates rendered in the widget strip, newest first. Kept separate from the RemoteViews code so the
+ * ordering can be unit tested without an Android runtime.
+ */
+internal fun recentDays(today: LocalDate): List<LocalDate> =
+    (0 until DAY_COLUMNS).map { today.minusDays(it.toLong()) }
+
+internal const val DAY_COLUMNS = 6
 
 private fun updateDayView(views: RemoteViews, index: Int, date: LocalDate, hasCommits: Boolean) {
     val dayLetter = date.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault())
