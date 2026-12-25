@@ -1,206 +1,168 @@
 <div align="center">
 
-# GitStreakWidget
+<a href="https://github.com/danycli/GitStreakWidget/releases/latest"><img src="docs/images/banner.svg" width="100%" alt="GitStreak: your GitHub streak, on your home screen"></a>
 
-**Keep your GitHub contribution momentum visible — right from your home screen.**
+<br>
 
-![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Release](https://img.shields.io/badge/Release-v1.2-161B22?style=for-the-badge&logo=github&logoColor=white)
----
+[![Latest release](https://img.shields.io/github/v/release/danycli/GitStreakWidget?style=for-the-badge&label=Release&labelColor=161B22&color=238636&logo=github&logoColor=white)](https://github.com/danycli/GitStreakWidget/releases/latest)
+![Android 8.0 and up](https://img.shields.io/badge/Android-8.0%2B-39D353?style=for-the-badge&labelColor=161B22&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&labelColor=161B22&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&labelColor=161B22&logo=jetpackcompose&logoColor=white)
 
-> A sleek, Android-native widget for developers who want to track daily GitHub contribution streaks —  
-> built with a premium **charcoal & green** interface to keep you motivated and consistent.
+### Did I commit today? Look at your home screen.
 
-<!-- Replace with an actual home screen screenshot -->
-<img width="270" height="540" alt="image" src="https://github.com/user-attachments/assets/63a5bfd0-104f-4fb4-b71d-3dc8b5071ff9" />
-
+**[⬇️ Download the APK](https://github.com/danycli/GitStreakWidget/releases/latest)** &nbsp;·&nbsp; [Features](#-features) &nbsp;·&nbsp; [Get started](#-get-started) &nbsp;·&nbsp; [How it works](#%EF%B8%8F-how-it-works) &nbsp;·&nbsp; [Build it](#%EF%B8%8F-build-it)
 
 </div>
 
----
+<br>
 
-## Table of Contents
+## 🧩 One widget, every size
 
-- [Features](#features)
-- [Installation](#installation)
-- [How to Use](#how-to-use)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
+Resize it and the layout changes to fit, from a tiny streak counter to your whole week. The flame burns once today counts. Until then it stays dim.
 
----
+<div align="center">
+<img src="docs/images/widgets.png" width="100%" alt="The GitStreak widget in several sizes: a week with 26 contributions today, a day still without a commit, a square, a row, a tiny counter, and one saying that the token expired">
+</div>
 
-## Features
+<br>
 
-GitStreakWidget is purpose-built for developers who care about consistency. Every feature is designed to be lightweight, fast, and unobtrusive.
+## 📱 The app
 
-| Feature | Description |
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/images/app-sign-in.png" width="250" alt="Sign-in screen with a GitHub username and an optional access token"></td>
+<td align="center" width="33%"><img src="docs/images/app-dashboard.png" width="250" alt="Dashboard with a 315 day streak and 26 contributions today"></td>
+<td align="center" width="33%"><img src="docs/images/app-pending.png" width="250" alt="Dashboard while offline, with a dim flame and 11 hours 25 minutes left today"></td>
+</tr>
+<tr>
+<td align="center"><b>Just a username</b><br><sub>No password. A token is optional.</sub></td>
+<td align="center"><b>Streak safe</b><br><sub>A year of contributions at a glance.</sub></td>
+<td align="center"><b>Clock ticking</b><br><sub>See the time left, even offline.</sub></td>
+</tr>
+</table>
+</div>
+
+<br>
+
+## ✨ Features
+
+| | |
 |---|---|
-| **Fresh by itself** | Checks GitHub about every 15 minutes until today counts, then about once an hour, and again when you open the app |
-| **Native widget** | Streak, today's contributions and the last 7 days. Resizable, with a manual refresh button and the time of the last update |
-| **Dashboard** | Your streak, the time left today, a full year of contributions, longest streak and totals |
-| **Clear errors** | Says when you are offline or when your token expired, instead of silently showing old numbers |
-| **Frictionless setup** | Only your GitHub username. A Personal Access Token is optional, for private contributions |
-| **Secure storage** | Username and token are encrypted on your phone (EncryptedSharedPreferences) and removed when you sign out |
+| 🔄 **Fresh by itself** | Checks GitHub about every 15 minutes until today counts, then about once an hour, and whenever you open the app. |
+| 👆 **Refresh in one tap** | Just pushed? Tap refresh on the widget. |
+| 📊 **Your year in green** | Contribution graph, longest streak, total contributions and active days. Tap a day to see its count. |
+| ⏳ **Time left today** | Shows how long you have to save your streak. |
+| 📡 **Honest when offline** | Tells you when it is offline or your token has expired, and when it last updated. |
+| 🔒 **Encrypted on your phone** | Your username and token are stored encrypted, and removed when you sign out. |
+| 🪶 **About 2 MB** | Small download, no ads. |
 
----|---|
-| **Real-time Tracking** | Fetches your current and historical contribution streak using accurate GraphQL analysis |
-| **Native Widget** | A 3×2 home screen widget that refreshes automatically in the background, complete with a **manual refresh** button |
-| **Premium UI** | A sleek, modern dashboard featuring abstract contribution grids, built with Material 3 and Jetpack Compose |
-| **Frictionless Setup** | Enter your GitHub username (Personal Access Token is optional for private repos) |
-| **Optimized Battery** | Engineered for minimal battery drain using WorkManager, which cleans up completely upon widget removal |
-| **Secure Storage** | Uses EncryptedSharedPreferences to safely store and automatically wipe credentials |
+<br>
 
----
+## 🚀 Get started
 
-## Installation
+1. **Download** `GitStreak_v1.2.apk` from the [latest release](https://github.com/danycli/GitStreakWidget/releases/latest).
+2. **Open it** on your phone, and allow installs from your browser or file manager if Android asks.
+3. **Enter your GitHub username** and tap **Start tracking**.
+4. **Tap "Add to home screen"**, or long-press your home screen and pick GitStreak from the widgets.
 
-GitStreakWidget is distributed as a standalone APK during its independent release phase. Follow the steps below to install it on any Android device.
+> [!NOTE]
+> GitStreak is not on the Play Store, so Play Protect may warn you about an unknown app. Only install the APK from this repository's Releases page.
 
-> **Note:** Since the app is self-signed and distributed outside the Play Store, you may encounter security prompts during installation. These are expected and safe to proceed through.
+<details>
+<summary><b>🔑 Do I need a token?</b></summary>
+<br>
 
-**Step 1 — Download**
+Only to count private contributions that your public profile does not show. Tap **Create a token** in the app, or make a classic [personal access token](https://github.com/settings/tokens) with just the `read:user` scope.
 
-Navigate to the [Releases](https://github.com/danycli/GitStreakWidget/releases) page and download the latest `GitStreak_v1.2.apk`.
+</details>
 
-**Step 2 — Allow Unknown Sources**
+<details>
+<summary><b>🐢 My new commit isn't showing yet</b></summary>
+<br>
 
-On your Android device, open the downloaded file. If prompted, grant permission to **Install from Unknown Sources** via your browser or file manager settings.
+Tap refresh on the widget. Android decides when background work runs, and battery saving can delay it past 15 minutes. If it still doesn't show, check that the commit [counts as a contribution](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference) on GitHub.
 
-**Step 3 — Install**
+</details>
 
-Tap **Install**. If Google Play Protect displays a warning, select **Install Anyway** — this warning appears because the app is self-signed, not because it is harmful.
+<details>
+<summary><b>📦 Android refuses to install the update</b></summary>
+<br>
 
-**Step 4 — Launch**
+Uninstall the old version, install the new one and sign in again. Your streak comes from GitHub, so you won't lose it.
 
-Once installed, open GitStreak from your app drawer and follow the [setup steps below](#how-to-use).
+</details>
 
----
+<br>
 
-## How to Use
+## ⚙️ How it works
 
-Getting started takes under a minute. The app guides you through three simple steps.
+The app, the widget and the background job all share one refresh path, so they always show the same numbers.
 
-### Step 1 — Login
-
-Open the app and enter your GitHub username. A Personal Access Token (classic, scope `read:user`) is optional. You only need it to count private contributions that your public profile does not show.
-
-```
-GitHub username  →  [ yourusername ]  →  [ Start tracking ]
-```
-
-<!-- Replace with actual screenshot -->
-<div align="center">
-<img width="270" height="540" alt="image" src="https://github.com/user-attachments/assets/16c40e11-10bb-421b-8124-84032d177e2e" />
-
-</div>
-
-
----
-
-### Step 2 — Dashboard
-
-Your current streak, today's contributions and the past year are on the dashboard. Pull down to refresh, or tap a day in the graph to see its count.
-
-<!-- Replace with actual screenshot -->
-<div align="center">
-<img width="270" height="540" alt="image" src="https://github.com/user-attachments/assets/aaa94a16-7ad6-41a8-b9b4-c9f18c5cad77" />
-
-</div>
-
----
-
-### Step 3 — Add the Widget
-
-Tap **Add to home screen** in the app, or place it yourself:
-
-```
-Long-press Home Screen  →  Select "Widgets"  →  Find "GitStreak"  →  Drag to Screen
+```mermaid
+flowchart LR
+    A["⏰ Background job"] --> S
+    B["👆 Refresh button"] --> S
+    C["📱 App opened"] --> S
+    S{{"StreakSync"}} --> R["StreakRepository"]
+    R -->|"with a token"| G["GitHub GraphQL API"]
+    R -->|"without a token"| P["Public profile on github.com"]
+    P -.->|"if that fails"| F["Fallback API"]
+    S --> D[("StreakStore, encrypted")]
+    D --> W["🔥 Widget"]
+    D --> U["📊 Dashboard"]
+    classDef hot fill:#238636,stroke:#39D353,color:#ffffff
+    class S,W,U hot
 ```
 
-<!-- Replace with actual screenshot -->
-<div align="center">
-<img width="270" height="540" alt="image" src="https://github.com/user-attachments/assets/3c718f46-e029-43f7-9087-411a1f34c17e" />
+**Your data:** the app talks to GitHub directly. Without a token, if github.com doesn't answer, it sends your username to the public [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) instead. Your token is only ever sent to GitHub.
 
-</div>
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Language** | Kotlin |
-| **Main App UI** | Jetpack Compose + Material 3 |
-| **Widget Layer** | RemoteViews (XML AppWidgets) |
-| **Networking** | OkHttp + JSON parsing |
-| **Background Sync** | WorkManager |
-| **Concurrency** | Kotlin Coroutines |
-| **Storage** | EncryptedSharedPreferences |
-
----
-
-## Architecture
-
-GitStreakWidget blends **Compose** for the modern app experience with highly optimized classic Android components for reliable background processing.
+<details>
+<summary><b>🗂️ Project layout</b></summary>
 
 ```
 app/src/main/java/com/danycli/gitstreakwidget/
 ├── MainActivity.kt          # Hosts the Compose screens
 ├── WidgetConfigActivity.kt  # Opened by the launcher when a widget is added
-├── GitWidget.kt             # AppWidgetProvider and the widget's designs
-├── GitStreakWorker.kt       # WorkManager jobs
-├── StreakSync.kt            # The one refresh path that app, widget and worker share
+├── GitWidget.kt             # The widget and its layouts
+├── GitStreakWorker.kt       # Background jobs
+├── StreakSync.kt            # The one refresh path
 ├── StreakStore.kt           # Account and latest data, encrypted
 ├── StreakRepository.kt      # GitHub GraphQL, public profile, fallback API
 ├── StreakData.kt            # Streak calculation
-└── ui/                      # Dashboard, login, contribution graph
+└── ui/                      # Dashboard, sign-in, contribution graph
 ```
 
-Asynchronous networking is handled entirely with **Kotlin Coroutines**, keeping the main thread free and the UI responsive. Removing the last widget stops all background work. Your account stays until you sign out in the app.
+</details>
 
-**Where the data comes from:** with a token, GitHub's GraphQL API. Without one, the public contribution graph on github.com. If github.com does not answer, your username is sent to the public [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) as a fallback.
+**Built with** Kotlin, Jetpack Compose, Material 3, RemoteViews, WorkManager, Coroutines, OkHttp and EncryptedSharedPreferences.
 
----
+<br>
 
-## Contributing
+## 🛠️ Build it
 
-Contributions are welcome — whether it's a new widget style, improved data visualization, or a bug fix.
-
-**Getting Started**
+Open the project in Android Studio, or use the command line:
 
 ```bash
-# 1. Fork the repository and clone your fork
-git clone https://github.com/your-username/GitStreakWidget.git
-
-# 2. Create a feature branch
-git checkout -b feature/your-feature-name
-
-# 3. Make your changes and commit with a clear message
-git commit -m "feat: add weekly heatmap widget style"
-
-# 4. Push your branch
-git push origin feature/your-feature-name
-
-# 5. Open a Pull Request on GitHub
+git clone https://github.com/danycli/GitStreakWidget.git
+cd GitStreakWidget
+./gradlew installDebug        # install on a connected phone, next to the released app
+./gradlew testDebugUnitTest   # run the unit tests
 ```
 
-**Guidelines**
+Ideas, bug reports and pull requests are welcome. [Open an issue](https://github.com/danycli/GitStreakWidget/issues) or fork away.
 
-- Keep commits atomic and well-described.
-- Follow existing code style and architecture patterns.
-- Add comments where behavior may not be immediately obvious.
-- Test your changes on a physical device or emulator before opening a PR.
-
----
+<br>
 
 <div align="center">
 
-Built for developers, by a developer.  
-If you find GitStreakWidget useful, consider leaving a star on the repository.
+### 🔥 Keep it burning
 
-![GitHub Stars](https://img.shields.io/github/stars/danycli/GitStreakWidget?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22&color=238636)
+If GitStreak keeps your streak alive, give it a ⭐
+
+[![Stars](https://img.shields.io/github/stars/danycli/GitStreakWidget?style=for-the-badge&label=Stars&labelColor=161B22&color=39D353&logo=github&logoColor=white)](https://github.com/danycli/GitStreakWidget/stargazers)
+
+<sub>Made by <a href="https://github.com/danycli">@danycli</a>. Not affiliated with GitHub.</sub>
 
 </div>
