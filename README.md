@@ -100,21 +100,7 @@ Uninstall the old version, install the new one and sign in again. Your streak co
 
 The app, the widget and the background job all share one refresh path, so they always show the same numbers.
 
-```mermaid
-flowchart LR
-    A["⏰ Background job"] --> S
-    B["👆 Refresh button"] --> S
-    C["📱 App opened"] --> S
-    S{{"StreakSync"}} --> R["StreakRepository"]
-    R -->|"with a token"| G["GitHub GraphQL API"]
-    R -->|"without a token"| P["Public profile on github.com"]
-    P -.->|"if that fails"| F["Fallback API"]
-    S --> D[("StreakStore, encrypted")]
-    D --> W["🔥 Widget"]
-    D --> U["📊 Dashboard"]
-    classDef hot fill:#238636,stroke:#39D353,color:#ffffff
-    class S,W,U hot
-```
+<img src="docs/images/how-it-works.svg" width="100%" alt="The background job, refresh button, app and phone unlock all go through StreakSync, which asks GitHub and saves the result for the widget and the dashboard">
 
 **Your data:** the app talks to GitHub directly. Without a token, if github.com doesn't answer, it sends your username to the public [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) instead. Your token is only ever sent to GitHub.
 
