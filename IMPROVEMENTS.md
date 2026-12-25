@@ -4,6 +4,11 @@ Audited on 2026-11-17 against `master` @ `126a272`. Every item below was found b
 source, not by guessing. Items marked **Fixed** were addressed in the same change; the rest are
 documented so they can be prioritised later.
 
+> **Status in v1.2:** fixed since this audit: 1.4, 2.2, 2.3, 2.4, 2.5 (the three daily slots are gone,
+> the widget checks about every 15 minutes), 3.1, 3.3, 3.4 (the strip now has 7 days and marks today),
+> 3.5, 4.2, 4.3, 4.4, 4.5, 4.6, 5.1 (debug builds install as a separate app) and 5.3.
+> Still open: 5.2 (no CI). The text below describes the state before v1.2.
+
 ---
 
 ## 1. Security & credential handling

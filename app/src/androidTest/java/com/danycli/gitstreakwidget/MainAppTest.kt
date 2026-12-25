@@ -1,56 +1,40 @@
 package com.danycli.gitstreakwidget
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.danycli.gitstreakwidget.ui.LoginScreen
 import org.junit.Rule
 import org.junit.Test
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class MainAppTest {
 
     @get:Rule
-    val composeTestRule = createComposeRule()
+    val compose = createComposeRule()
 
-    @Test
-    fun loginScreenValidatesEmptyUsername() {
-        composeTestRule.setContent {
-            LoginScreen(
-                currentUsername = "",
-                currentToken = "",
-                onSave = { _, _ -> }
-            )
-        }
-
-        // Initially no error message
-        composeTestRule.onNodeWithText("Username cannot be empty").assertDoesNotExist()
-
-        // Click the launch button without entering a username
-        composeTestRule.onNodeWithText("Launch Tracker 🔥").performClick()
-
-        // Error message should appear
-        composeTestRule.onNodeWithText("Username cannot be empty").assertIsDisplayed()
+    private fun showLogin() = compose.setContent {
+        LoginScreen(currentUsername = "", currentToken = "", onSignedIn = { _, _, _ -> })
     }
 
     @Test
-    fun loginScreenValidatesInvalidUsernameFormat() {
-        composeTestRule.setContent {
-            LoginScreen(
-                currentUsername = "",
-                currentToken = "",
-                onSave = { _, _ -> }
-            )
-        }
+    fun emptyUsernameIsRejected() {
+        showLogin()
+        compose.onNodeWithText("Enter your GitHub username").assertDoesNotExist()
+        compose.onNodeWithText("Start tracking").performScrollTo().performClick()
+        compose.onNodeWithText("Enter your GitHub username").performScrollTo().assertIsDisplayed()
+    }
 
-        // Enter an invalid username (starts with a hyphen)
-        composeTestRule.onNodeWithText("GitHub Username").performTextInput("-invalid")
-        composeTestRule.onNodeWithText("Launch Tracker 🔥").performClick()
-
-        // Error message should appear
-        composeTestRule.onNodeWithText("Invalid GitHub username format").assertIsDisplayed()
+    @Test
+    fun invalidUsernameIsRejected() {
+        showLogin()
+        compose.onNodeWithText("GitHub username").performTextInput("-invalid")
+        compose.onNodeWithText("Start tracking").performScrollTo().performClick()
+        compose.onNodeWithText("That is not a valid GitHub username").performScrollTo().assertIsDisplayed()
     }
 }

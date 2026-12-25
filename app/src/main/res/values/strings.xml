@@ -1,6 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GitStreak</string>
-    <string name="appwidget_text">EXAMPLE</string>
-    <string name="add_widget">Add widget</string>
-    <string name="app_widget_description">Track your GitHub contribution streak with style.</string>
+    <string name="app_name" translatable="false">GitStreak</string>
+    <string name="app_widget_description">Your GitHub streak and the last 7 days</string>
+
+    <!-- Shared by app and widget -->
+    <plurals name="day_streak">
+        <item quantity="one">day streak</item>
+        <item quantity="other">day streak</item>
+    </plurals>
+    <plurals name="contributions">
+        <item quantity="one">%d contribution</item>
+        <item quantity="other">%d contributions</item>
+    </plurals>
+    <plurals name="contributions_today">
+        <item quantity="one">%d contribution today</item>
+        <item quantity="other">%d contributions today</item>
+    </plurals>
+    <string name="status_loading">Loading your streak…</string>
+    <string name="status_keep_streak">Commit today to keep it</string>
+    <string name="status_start_streak">Commit today to start one</string>
+    <string name="refresh">Refresh</string>
+    <string name="updated_at">Updated %s</string>
+    <string name="updated_offline">Offline · %s</string>
+    <string name="updated_failed">Not synced · %s</string>
+    <string name="contributions_today_short">%d today</string>
+    <string name="status_pending_short">No commit yet</string>
+
+    <!-- Widget -->
+    <string name="widget_setup_title">Set up GitStreak</string>
+    <string name="widget_setup_body">Tap to add your GitHub username</string>
+
+    <!-- Errors -->
+    <string name="error_user_not_found">GitHub user not found</string>
+    <string name="error_bad_token">Token expired or rejected</string>
+    <string name="error_rate_limited">GitHub is busy, try again soon</string>
+    <string name="error_offline">No internet connection</string>
+    <string name="error_server">Could not read GitHub’s answer</string>
+    <string name="error_username_empty">Enter your GitHub username</string>
+    <string name="error_username_invalid">That is not a valid GitHub username</string>
+
+    <!-- Login -->
+    <string name="login_title">Keep your streak in sight</string>
+    <string name="login_body">See your GitHub contribution streak on your home screen.</string>
+    <string name="login_username">GitHub username</string>
+    <string name="login_token">Access token (optional)</string>
+    <string name="login_token_help">Only needed to count private contributions that your profile does not show. It is stored encrypted on this phone and sent only to GitHub.</string>
+    <string name="login_token_create">Create a token</string>
+    <string name="login_token_show">Show token</string>
+    <string name="login_token_hide">Hide token</string>
+    <string name="login_start">Start tracking</string>
+    <string name="login_save">Save</string>
+    <string name="account_title">Account</string>
+    <string name="back">Back</string>
+
+    <!-- Dashboard -->
+    <string name="account_edit">Account settings</string>
+    <string name="time_left">%1$dh %2$dmin left today</string>
+    <string name="time_left_minutes">%d min left today</string>
+    <string name="streak_safe">Your streak is safe until tomorrow.</string>
+    <string name="stat_longest">Longest streak</string>
+    <string name="stat_total">Contributions</string>
+    <string name="stat_active">Active days</string>
+    <string name="graph_title">Past year</string>
+    <string name="graph_hint">Tap a day to see its count</string>
+    <string name="graph_day">%1$s: %2$s</string>
+    <string name="graph_description">Contribution graph of the past year</string>
+    <string name="graph_less">Less</string>
+    <string name="graph_more">More</string>
+    <string name="widget_add_title">Add the widget</string>
+    <string name="widget_add_body">Keep your streak on your home screen. It refreshes by itself.</string>
+    <string name="widget_add_button">Add to home screen</string>
+    <string name="widget_add_manual">Touch and hold your home screen, tap Widgets, then pick GitStreak.</string>
+
+    <!-- Sign out -->
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">This removes your username, token and saved streak from this phone.</string>
+    <string name="cancel">Cancel</string>
 </resources>

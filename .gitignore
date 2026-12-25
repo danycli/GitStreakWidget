@@ -25,3 +25,6 @@ play-store-credentials.json
 
 # Tooling and IDE
 .claude/
+
+# Kotlin compiler state
+.kotlin/
