@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question, or show your streak
+    url: https://github.com/danycli/GitStreakWidget/discussions
+    about: Ask for help or share your home screen in Discussions.

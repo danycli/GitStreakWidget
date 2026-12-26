@@ -11,6 +11,8 @@
 
 ### Did I commit today? Look at your home screen.
 
+GitStreak is a free Android app and widget that shows your GitHub contribution streak, today's contributions and your last 7 days.
+
 **[⬇️ Download the APK](https://github.com/danycli/GitStreakWidget/releases/latest)** &nbsp;·&nbsp; [Features](#-features) &nbsp;·&nbsp; [Get started](#-get-started) &nbsp;·&nbsp; [How it works](#%EF%B8%8F-how-it-works) &nbsp;·&nbsp; [Build it](#%EF%B8%8F-build-it)
 
 </div>
@@ -137,7 +139,11 @@ cd GitStreakWidget
 ./gradlew testDebugUnitTest   # run the unit tests
 ```
 
-Ideas, bug reports and pull requests are welcome. [Open an issue](https://github.com/danycli/GitStreakWidget/issues) or fork away.
+## 🤝 Join in
+
+- 🌱 **Write code:** start with a [good first issue](https://github.com/danycli/GitStreakWidget/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and read the [contributing guide](CONTRIBUTING.md).
+- 🐛 **Report a bug or share an idea:** [open an issue](https://github.com/danycli/GitStreakWidget/issues/new/choose).
+- 📸 **Show your streak:** post your home screen in [Discussions](https://github.com/danycli/GitStreakWidget/discussions).
 
 <br>
 
@@ -145,9 +151,11 @@ Ideas, bug reports and pull requests are welcome. [Open an issue](https://github
 
 ### 🔥 Keep it burning
 
-If GitStreak keeps your streak alive, give it a ⭐
+If GitStreak keeps your streak alive, give it a ⭐ and tell a friend who codes.
 
 [![Stars](https://img.shields.io/github/stars/danycli/GitStreakWidget?style=for-the-badge&label=Stars&labelColor=161B22&color=39D353&logo=github&logoColor=white)](https://github.com/danycli/GitStreakWidget/stargazers)
+[![Share on X](https://img.shields.io/badge/Share-161B22?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/post?text=My%20GitHub%20streak%2C%20on%20my%20Android%20home%20screen%20%F0%9F%94%A5&url=https%3A%2F%2Fgithub.com%2Fdanycli%2FGitStreakWidget)
+[![Share on Reddit](https://img.shields.io/badge/Share-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fdanycli%2FGitStreakWidget&title=GitStreak%3A%20your%20GitHub%20streak%20on%20your%20Android%20home%20screen)
 
 <sub>Made by <a href="https://github.com/danycli">@danycli</a>. Not affiliated with GitHub.</sub>
 

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something in the app or widget doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you see, and what did you expect? A screenshot helps. Never post your access token.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: GitStreak version
+      placeholder: "1.2"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 8, Android 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: token
+    attributes:
+      label: Do you use an access token?
+      options: ["No, only a username", "Yes"]

@@ -1,0 +1,11 @@
+name: Feature idea
+description: Suggest something for the app or widget
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and when would you use it?
+      description: A sketch or a screenshot from another app is welcome.
+    validations:
+      required: true
