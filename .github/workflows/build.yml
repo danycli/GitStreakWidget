@@ -23,6 +23,24 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      # Robolectric's own downloader fails on GitHub's servers, so put its Android 13 files
+      # where it looks first. It still checks them against the .sha512 files.
+      - uses: actions/cache@v4
+        id: robolectric
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-13-9030017-i4
+      - name: Download Android 13 for Robolectric
+        if: steps.robolectric.outputs.cache-hit != 'true'
+        env:
+          VERSION: 13-robolectric-9030017-i4
+        run: |
+          dir=~/.m2/repository/org/robolectric/android-all-instrumented/$VERSION
+          mkdir -p "$dir" && cd "$dir"
+          for ext in jar jar.sha512 pom pom.sha512; do
+            curl -fsSL --retry 5 --retry-all-errors -O \
+              "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$VERSION/android-all-instrumented-$VERSION.$ext"
+          done
       - run: ./gradlew testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
         with:
