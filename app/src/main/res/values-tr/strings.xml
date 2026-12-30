@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_widget_description">GitHub serin ve son 7 gün</string>
+
+    <!-- Shared by app and widget -->
+    <plurals name="day_streak">
+        <item quantity="one">günlük seri</item>
+        <item quantity="other">günlük seri</item>
+    </plurals>
+    <plurals name="contributions">
+        <item quantity="one">%d katkı</item>
+        <item quantity="other">%d katkı</item>
+    </plurals>
+    <plurals name="contributions_today">
+        <item quantity="one">Bugün %d katkı</item>
+        <item quantity="other">Bugün %d katkı</item>
+    </plurals>
+    <string name="status_loading">Seri yükleniyor…</string>
+    <string name="status_keep_streak">Bugün commit at, seriyi koru</string>
+    <string name="status_start_streak">Bugün commit at, seri başlat</string>
+    <string name="refresh">Yenile</string>
+    <string name="updated_at">Güncellendi: %s</string>
+    <string name="updated_offline">Çevrimdışı · %s</string>
+    <string name="updated_failed">Eşitlenmedi · %s</string>
+    <string name="contributions_today_short">Bugün %d</string>
+    <string name="status_pending_short">Henüz commit yok</string>
+
+    <!-- Widget -->
+    <string name="widget_setup_title">GitStreak’i kur</string>
+    <string name="widget_setup_body">GitHub kullanıcı adını eklemek için dokun</string>
+
+    <!-- Errors -->
+    <string name="error_user_not_found">GitHub kullanıcısı bulunamadı</string>
+    <string name="error_bad_token">Token reddedildi veya süresi doldu</string>
+    <string name="error_rate_limited">GitHub yoğun, sonra tekrar dene</string>
+    <string name="error_offline">İnternet bağlantısı yok</string>
+    <string name="error_server">GitHub’ın yanıtı okunamadı</string>
+    <string name="error_username_empty">GitHub kullanıcı adını gir</string>
+    <string name="error_username_invalid">Bu geçerli bir GitHub kullanıcı adı değil</string>
+
+    <!-- Login -->
+    <string name="login_title">Serini hep gözünün önünde tut</string>
+    <string name="login_body">GitHub katkı serini ana ekranında gör.</string>
+    <string name="login_username">GitHub kullanıcı adı</string>
+    <string name="login_token">Erişim token’ı (isteğe bağlı)</string>
+    <string name="login_token_help">Yalnızca profilinde görünmeyen özel katkıları saymak için gerekir. Bu telefonda şifrelenmiş olarak saklanır ve yalnızca GitHub’a gönderilir.</string>
+    <string name="login_token_create">Token oluştur</string>
+    <string name="login_token_show">Token’ı göster</string>
+    <string name="login_token_hide">Token’ı gizle</string>
+    <string name="login_start">Takibi başlat</string>
+    <string name="login_save">Kaydet</string>
+    <string name="account_title">Hesap</string>
+    <string name="back">Geri</string>
+
+    <!-- Dashboard -->
+    <string name="account_edit">Hesap ayarları</string>
+    <string name="time_left">Günün bitmesine %1$d sa %2$d dk var</string>
+    <string name="time_left_minutes">Günün bitmesine %d dk var</string>
+    <string name="streak_safe">Serin yarına kadar güvende.</string>
+    <string name="stat_longest">En uzun seri</string>
+    <string name="stat_total">Katkılar</string>
+    <string name="stat_active">Aktif günler</string>
+    <string name="graph_title">Son bir yıl</string>
+    <string name="graph_hint">Sayısını görmek için bir güne dokun</string>
+    <string name="graph_day">%1$s: %2$s</string>
+    <string name="graph_description">Son bir yılın katkı grafiği</string>
+    <string name="graph_less">Az</string>
+    <string name="graph_more">Çok</string>
+    <string name="widget_add_title">Widget’ı ekle</string>
+    <string name="widget_add_body">Serini ana ekranında tut. Widget kendiliğinden yenilenir.</string>
+    <string name="widget_add_button">Ana ekrana ekle</string>
+    <string name="widget_add_manual">Ana ekranına basılı tut, Widget’lar seçeneğine dokun, sonra GitStreak’i seç.</string>
+
+    <!-- Sign out -->
+    <string name="sign_out">Çıkış yap</string>
+    <string name="sign_out_title">Çıkış yapılsın mı?</string>
+    <string name="sign_out_body">Bu işlem kullanıcı adını, token’ını ve kayıtlı serini bu telefondan siler.</string>
+    <string name="cancel">Vazgeç</string>
+</resources>
